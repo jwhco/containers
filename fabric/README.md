@@ -24,6 +24,9 @@ Configuration and downloaded patterns are stored in the container and are lost i
 
 ## Issues
 
+- [x] Unable to complete setup. 
+  - Setup fails with error that causes entire pod to reboot.
+
 ## Requirements
 
 - Be able to send show note jobs via transcripts to fabric for processing.
