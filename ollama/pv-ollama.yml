@@ -11,5 +11,5 @@ spec:
   storageClassName: microk8s-hostpath
   volumeMode: Filesystem
   hostPath:
-    path: /mnt/pv-ollama
+    path: /var/mnt/pv-ollama
     type: DirectoryOrCreate

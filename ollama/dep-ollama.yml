@@ -13,6 +13,10 @@ spec:
             labels:
                 app: ollama
         spec:
+            securityContext:
+                fsGroup: 1000
+                seccompProfile:
+                    type: RuntimeDefault
             containers:
                 - name: ollama
                   image: ollama/ollama:latest
@@ -21,7 +25,26 @@ spec:
                         value: "America/New_York"
                       - name: OLLAMA_HOST
                         value: "0.0.0.0"
+                      - name: HOME
+                        value: /tmp
+                      - name: OLLAMA_MODELS
+                        value: /models
+                  securityContext:
+                      allowPrivilegeEscalation: false
+                      capabilities:
+                          drop:
+                              - ALL
+                      runAsGroup: 1000
+                      runAsNonRoot: true
+                      runAsUser: 1000
                   ports:
                       - containerPort: 11434
                         protocol: TCP
+                  volumeMounts:
+                      - name: ollama-data
+                        mountPath: /models
+            volumes:
+                - name: ollama-data
+                  persistentVolumeClaim:
+                      claimName: ollama-pvc
             restartPolicy: Always
