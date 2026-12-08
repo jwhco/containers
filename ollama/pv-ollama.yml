@@ -11,5 +11,5 @@ spec:
     storageClassName: local-path
     volumeMode: Filesystem
     hostPath:
-        path: /var/mnt/pv-ollama
+        path: /tmp/mnt/pv-ollama
         type: DirectoryOrCreate
