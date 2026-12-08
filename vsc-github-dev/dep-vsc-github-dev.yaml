@@ -33,6 +33,8 @@ spec:
               value: /home/vscode
             - name: USER
               value: vscode
+            - name: TZ
+              value: "America/New_York"
           resources:
             requests:
               cpu: 500m
