@@ -10,7 +10,6 @@ spec:
       app: ollama
   template:
     metadata:
-      creationTimestamp: null
       labels:
         app: ollama
     spec:
