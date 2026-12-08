@@ -19,10 +19,9 @@ spec:
           env:
             - name: TZ
               value: "America/New_York"
+            - name: OLLAMA_HOST
+              value: "0.0.0.0"
           ports:
             - containerPort: 11434
               protocol: TCP
-          env:
-            - name: OLLAMA_HOST
-              value: 0.0.0.0
       restartPolicy: Always
