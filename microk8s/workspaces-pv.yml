@@ -8,7 +8,7 @@ spec:
     accessModes:
         - ReadWriteOnce
     persistentVolumeReclaimPolicy: Delete
-    storageClassName: microk8s-hostpath
+    storageClassName: local-path
     volumeMode: Filesystem
     hostPath:
         path: /mnt/pv-workspaces
