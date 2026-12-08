@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-devcontainer
+  labels:
+    app: python-devcontainer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: python-devcontainer
+  template:
+    metadata:
+      labels:
+        app: python-devcontainer
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: devcontainer
+        image: https://microsoft.com
+        imagePullPolicy: IfNotPresent
+        command: ["sleep", "infinity"]
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "256Mi"
+          limits:
+            cpu: "1000m"
+            memory: "2Gi"
+        volumeMounts:
+        - name: workspace
+          mountPath: /workspaces
+        - name: tmp-dir
+          mountPath: /tmp
+      volumes:
+      - name: workspace
+        emptyDir:
+          sizeLimit: 5Gi
+      - name: tmp-dir
+        emptyDir: {}
