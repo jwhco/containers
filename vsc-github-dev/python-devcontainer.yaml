@@ -23,7 +23,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: devcontainer
-        image: https://microsoft.com
+        image: mcr.microsoft.com/devcontainers/anaconda:3
         imagePullPolicy: IfNotPresent
         command: ["sleep", "infinity"]
         securityContext:
