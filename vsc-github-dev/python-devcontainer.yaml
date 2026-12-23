@@ -31,6 +31,9 @@ spec:
         securityContext:
           allowPrivilegeEscalation: true
           capabilities:
+            add:
+              - SETUID
+              - SETGID
             drop:
               - ALL
         resources:
