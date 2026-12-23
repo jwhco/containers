@@ -29,7 +29,7 @@ spec:
         imagePullPolicy: IfNotPresent
         command: ["sleep", "infinity"]
         securityContext:
-          allowPrivilegeEscalation: false
+          allowPrivilegeEscalation: true
           capabilities:
             drop:
               - ALL
