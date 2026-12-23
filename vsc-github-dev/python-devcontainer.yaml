@@ -32,6 +32,12 @@ spec:
           allowPrivilegeEscalation: true
           capabilities:
             add:
+              - AUDIT_WRITE
+              - CHOWN
+              - DAC_OVERRIDE
+              - FOWNER
+              - FSETID
+              - SETFCAP
               - SETUID
               - SETGID
             drop:
