@@ -14,6 +14,8 @@ spec:
       labels:
         app: python-devcontainer
     spec:
+      nodeSelector:
+        kubernetes.io/arch: amd64
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
@@ -38,6 +40,7 @@ spec:
           limits:
             cpu: "1000m"
             memory: "2Gi"
+            devic.es/dri: 1
         volumeMounts:
         - name: workspace
           mountPath: /workspaces
